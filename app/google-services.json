@@ -1,0 +1,86 @@
+{
+  "project_info": {
+    "project_number": "134278809074",
+    "project_id": "tarang-3829d",
+    "storage_bucket": "tarang-3829d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:134278809074:android:f6062ca0516cd58d48d76b",
+        "android_client_info": {
+          "package_name": "app.taranga.player"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASCk3VsIj874TxaT47Y0tr_cfXgbP4IA8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:134278809074:android:d7cd0ee343c70f6048d76b",
+        "android_client_info": {
+          "package_name": "ir.bi_kalam.music.twa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASCk3VsIj874TxaT47Y0tr_cfXgbP4IA8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:134278809074:android:ac5916ca6f74c18448d76b",
+        "android_client_info": {
+          "package_name": "ir.bi_kalam.twa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASCk3VsIj874TxaT47Y0tr_cfXgbP4IA8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:134278809074:android:03b0f412a457c94048d76b",
+        "android_client_info": {
+          "package_name": "ir.taranga.player"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASCk3VsIj874TxaT47Y0tr_cfXgbP4IA8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
