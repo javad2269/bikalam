@@ -1,0 +1,49 @@
+{
+  "packageId": "ir.bi_kalam.twa",
+  "host": "music3.bi-kalam.ir",
+  "name": "موزیک بی کلام",
+  "launcherName": "بی کلام",
+  "display": "standalone",
+  "themeColor": "#D5E0EB",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#D5E0EB",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://bi-kalam.ir/assets/icons/icon-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "C:\\Users\\javad\\Desktop\\bikalam\\android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "2",
+  "appVersionCode": 2,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://music3.bi-kalam.ir/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://music3.bi-kalam.ir/",
+  "minSdkVersion": 21,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [
+    "standalone",
+    "fullscreen"
+  ],
+  "appVersion": "2"
+}
