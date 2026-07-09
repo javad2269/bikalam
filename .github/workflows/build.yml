@@ -1,4 +1,4 @@
-name: Build and Sign TWA APK
+name: Build TWA APK
 
 on:
   push:
@@ -21,53 +21,14 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v2
 
-      - name: Create google-services.json from secret
+      - name: Build APK
         run: |
-          echo '${{ secrets.GOOGLE_SERVICES_JSON }}' > app/google-services.json
-
-      - name: Build unsigned APK
-        run: |
+          cd app
           chmod +x gradlew
           ./gradlew assembleRelease
 
-      - name: Align and Sign APK
-        run: |
-          ANDROID_HOME=${ANDROID_HOME:-/usr/local/android-sdk}
-          BUILD_TOOLS_PATH=$(find $ANDROID_HOME/build-tools -name "zipalign" | head -1 | xargs dirname)
-          export PATH=$BUILD_TOOLS_PATH:$PATH
-
-          zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/app-release-aligned.apk
-
-          apksigner sign \
-            --ks android.keystore \
-            --ks-pass pass:${{ secrets.KEYSTORE_PASSWORD }} \
-            --key-pass pass:${{ secrets.KEY_PASSWORD }} \
-            --out app/build/outputs/apk/release/app-release-signed.apk \
-            app/build/outputs/apk/release/app-release-aligned.apk
-
-      - name: Extract SHA256 fingerprint
-        run: |
-          SHA256=$(keytool -printcert -jarfile app/build/outputs/apk/release/app-release-signed.apk | grep -i "SHA256" | head -1 | sed 's/.*SHA256: //' | tr -d ' ')
-          echo "🔑 SHA256: $SHA256"
-          echo "SHA256_FINGERPRINT=$SHA256" >> $GITHUB_ENV
-
-      - name: Save SHA256 to file
-        run: |
-          echo "🔑 SHA256 Fingerprint (copy this for assetlinks.json):" > sha256.txt
-          echo "" >> sha256.txt
-          echo "${{ env.SHA256_FINGERPRINT }}" >> sha256.txt
-          echo "" >> sha256.txt
-          echo "📌 Use it in assetlinks.json:" >> sha256.txt
-          echo '{"sha256_cert_fingerprints": ["'${{ env.SHA256_FINGERPRINT }}'"]}' >> sha256.txt
-
-      - name: Upload Signed APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-release-signed
-          path: app/build/outputs/apk/release/app-release-signed.apk
-
-      - name: Upload SHA256 Fingerprint
-        uses: actions/upload-artifact@v4
-        with:
-          name: sha256-fingerprint
-          path: sha256.txt
+          name: app-release
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
